@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">HA Sensor Smartspacer Target</string>
+    <string name="target_label">Sensore Home Assistant</string>
+    <string name="target_description">Mostra il valore di un sensore di Home Assistant</string>
+    <string name="target_loading">Caricamento …</string>
+    <string name="target_unavailable">Non disponibile</string>
+    <string name="complication_label">Sensore Home Assistant (complicazione)</string>
+    <string name="complication_description">Mostra il valore del sensore come complicazione accanto al target</string>
+    <string name="appointment_today">oggi</string>
+    <string name="appointment_tomorrow">domani</string>
+    <plurals name="appointment_in_days">
+        <item quantity="one">tra %d giorno</item>
+        <item quantity="many">tra %d giorni</item>
+        <item quantity="other">tra %d giorni</item>
+    </plurals>
+    <string name="setup_title">Configura il sensore Home Assistant</string>
+    <string name="setup_base_url_label">URL di base di Home Assistant</string>
+    <string name="setup_base_url_hint">https://homeassistant.local:8123</string>
+    <string name="setup_token_label">Token di accesso a lunga durata</string>
+    <string name="setup_token_hint">Token</string>
+    <string name="setup_entity_id_label">ID entità</string>
+    <string name="setup_entity_id_hint">sensor.temperatura_esterna</string>
+    <string name="setup_show_only_if_label">Mostra solo se lo stato contiene (opzionale)</string>
+    <string name="setup_show_only_if_hint">oggi, domani</string>
+    <string name="setup_show_only_if_help">Separa più termini con una virgola: basta che uno di essi compaia nello stato (maiuscole e minuscole indifferenti). Esempio: \"oggi\" mostra un sensore della spazzatura solo il giorno della raccolta. Lascia vuoto per mostrarlo sempre.</string>
+    <string name="setup_save">Salva</string>
+    <string name="setup_error_empty">Compila tutti i campi</string>
+    <string name="setup_intro">Indica quale sensore di Home Assistant deve essere mostrato. Trovi tutti e tre i valori in Home Assistant.</string>
+    <string name="setup_base_url_help">L\'indirizzo che usi per aprire Home Assistant nel browser — senza percorso e senza / finale.</string>
+    <string name="setup_token_help">In Home Assistant: tocca il tuo nome utente in basso a sinistra → scheda \"Sicurezza\" → in fondo \"Token di accesso a lunga durata\" → \"Crea token\". Il token viene mostrato una sola volta — copialo subito.</string>
+    <string name="setup_entity_id_help">In Home Assistant, sotto \"Strumenti per sviluppatori → Stati\", cerca il sensore: l\'ID entità è nella prima colonna.</string>
+    <string name="setup_cleartext_hint">Suggerimento: solo gli indirizzi locali come http://homeassistant.local:8123 o http://192.168.x.x:8123 usano HTTP non cifrato. Per l\'accesso esterno (ad es. Nabu Casa) usa sempre https.</string>
+    <string name="setup_test">Prova la connessione</string>
+    <string name="setup_test_running">Verifica della connessione …</string>
+    <string name="setup_test_ok">✓ %1$s: %2$s</string>
+    <string name="setup_test_http">✗ Errore dal server (HTTP %1$d). Controlla il token o l\'ID entità.</string>
+    <string name="setup_test_network">✗ Nessuna connessione: %1$s. Controlla l\'URL e la rete.</string>
+    <string name="requirement_label">Home Assistant: A casa</string>
+    <string name="requirement_description">Condizione soddisfatta quando la tua presenza in Home Assistant è \"home\"</string>
+    <string name="requirement_setup_title">Configura la presenza</string>
+    <string name="requirement_setup_intro">Indica quale entità di presenza di Home Assistant controllare. La condizione è soddisfatta quando il suo stato è \"home\" (invertibile in Smartspacer, ad es. per \"fuori casa\").</string>
+    <string name="requirement_entity_hint">person.esempio</string>
+    <string name="requirement_entity_help">In Home Assistant, sotto \"Strumenti per sviluppatori → Stati\", cerca l\'entità che rappresenta la tua presenza — di solito \"person.…\" o \"device_tracker.…\". Stato \"home\" significa che sei a casa.</string>
+</resources>

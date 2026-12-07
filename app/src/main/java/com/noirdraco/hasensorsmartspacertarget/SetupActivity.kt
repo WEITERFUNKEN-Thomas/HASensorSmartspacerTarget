@@ -21,6 +21,9 @@ class SetupActivity : Activity() {
         const val EXTRA_MODE = "setup_mode"
         const val MODE_SENSOR = "sensor"
         const val MODE_PRESENCE = "presence"
+        // Gleiche Felder und gleiche Anzeige wie beim Sensor-Target — nur die Registrierung fürs
+        // Auffrischen unterscheidet sich (Complications haben eigene IDs).
+        const val MODE_COMPLICATION = "complication"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +33,9 @@ class SetupActivity : Activity() {
             finish()
             return
         }
-        val isPresence = intent.getStringExtra(EXTRA_MODE) == MODE_PRESENCE
+        val mode = intent.getStringExtra(EXTRA_MODE)
+        val isPresence = mode == MODE_PRESENCE
+        val isComplication = mode == MODE_COMPLICATION
         setContentView(R.layout.activity_setup)
 
         val baseUrlField = findViewById<EditText>(R.id.input_base_url)
@@ -107,6 +112,13 @@ class SetupActivity : Activity() {
                     this, smartspacerId, RefreshLog.TRIGGER_SETUP, replace = true
                 )
                 // Doze-fester Heartbeat (AlarmManager) — primärer autonomer Takt im Standby
+                HomeAssistantPrefs.scheduleHeartbeat(this)
+            } else if (isComplication) {
+                // Fürs Auffrischen per Doze-Heartbeat registrieren, bevor der Alarm gesetzt wird
+                HomeAssistantPrefs.addComplicationId(this, smartspacerId)
+                HomeAssistantPrefs.enqueueRefresh(
+                    this, smartspacerId, RefreshLog.TRIGGER_SETUP, replace = true
+                )
                 HomeAssistantPrefs.scheduleHeartbeat(this)
             } else {
                 // Fürs Auffrischen per Doze-Heartbeat registrieren, bevor der Alarm gesetzt wird

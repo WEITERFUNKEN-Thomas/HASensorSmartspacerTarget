@@ -23,6 +23,7 @@ object RefreshLog {
     // Auslöser eines Abrufs, wie sie im Log stehen
     const val TRIGGER_HEARTBEAT = "heartbeat"
     const val TRIGGER_BROADCAST = "broadcast"
+    const val TRIGGER_COMPLICATION = "complication"
     const val TRIGGER_SETUP = "setup"
     const val TRIGGER_ON_DEMAND = "auswertung"
     const val TRIGGER_BOOT = "boot"
