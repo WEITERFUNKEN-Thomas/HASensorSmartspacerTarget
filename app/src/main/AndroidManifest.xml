@@ -38,6 +38,16 @@
         </provider>
 
         <provider
+            android:name=".HomeAssistantComplication"
+            android:authorities="${applicationId}.complication.homeassistant"
+            android:permission="com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER_COMPLICATIONS"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.kieronquinn.app.smartspacer.COMPLICATION" />
+            </intent-filter>
+        </provider>
+
+        <provider
             android:name=".HomePresenceRequirement"
             android:authorities="${applicationId}.requirement.homepresence"
             android:permission="com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER_REQUIREMENTS"
@@ -66,6 +76,15 @@
             android:permission="com.kieronquinn.app.smartspacer.permission.SEND_UPDATE_BROADCAST">
             <intent-filter>
                 <action android:name="com.kieronquinn.app.smartspacer.REQUEST_TARGET_UPDATE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".HomeAssistantComplicationUpdateReceiver"
+            android:exported="true"
+            android:permission="com.kieronquinn.app.smartspacer.permission.SEND_UPDATE_BROADCAST">
+            <intent-filter>
+                <action android:name="com.kieronquinn.app.smartspacer.REQUEST_COMPLICATION_UPDATE" />
             </intent-filter>
         </receiver>
     </application>

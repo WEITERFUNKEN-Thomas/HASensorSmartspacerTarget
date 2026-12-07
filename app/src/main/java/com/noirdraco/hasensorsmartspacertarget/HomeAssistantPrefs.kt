@@ -249,10 +249,11 @@ object HomeAssistantPrefs {
         HaRefreshWorker.KEY_TRIGGER to trigger
     )
 
-    /** Alle registrierten Targets und Bedingungen auffrischen (Heartbeat, Boot). */
+    /** Alle registrierten Targets, Complications und Bedingungen auffrischen (Heartbeat, Boot). */
     fun refreshAll(context: Context, trigger: String) {
         presenceIds(context).forEach { enqueuePresenceRefresh(context, it, trigger) }
         targetIds(context).forEach { enqueueRefresh(context, it, trigger) }
+        complicationIds(context).forEach { enqueueRefresh(context, it, trigger) }
     }
 
     // Frühere Versionen hatten zusätzlich einen periodischen WorkManager-Job pro Bedingung. Der ist
@@ -326,9 +327,11 @@ object HomeAssistantPrefs {
         prefs(context).edit { remove(KEY_HEARTBEAT_AT) }
     }
 
-    /** `true`, wenn weder eine Bedingung noch ein Target registriert ist — dann kann der Alarm weg. */
+    /** `true`, wenn weder eine Bedingung noch ein Target noch eine Complication registriert ist —
+     * dann kann der Alarm weg. */
     fun hasNothingToRefresh(context: Context): Boolean =
-        presenceIds(context).isEmpty() && targetIds(context).isEmpty()
+        presenceIds(context).isEmpty() && targetIds(context).isEmpty() &&
+            complicationIds(context).isEmpty()
 
     // Register der aktiven Anwesenheits-Requirement-IDs. Nötig, weil der Target-Update-Broadcast
     // (der von Smartspacer getaktete Auslöser) nur Target-IDs kennt — so können wir beim selben
@@ -355,6 +358,18 @@ object HomeAssistantPrefs {
 
     fun removeTargetId(context: Context, smartspacerId: String) =
         removeId(context, KEY_TARGET_IDS, smartspacerId)
+
+    // Dasselbe für die Sensor-Complications: sie hängen an eigenen IDs und sollen beim selben
+    // Weckruf mit aufgefrischt werden.
+    private const val KEY_COMPLICATION_IDS = "complication_ids"
+
+    fun complicationIds(context: Context): Set<String> = ids(context, KEY_COMPLICATION_IDS)
+
+    fun addComplicationId(context: Context, smartspacerId: String) =
+        addId(context, KEY_COMPLICATION_IDS, smartspacerId)
+
+    fun removeComplicationId(context: Context, smartspacerId: String) =
+        removeId(context, KEY_COMPLICATION_IDS, smartspacerId)
 
     private fun ids(context: Context, key: String): Set<String> =
         prefs(context).getString(key, null)
